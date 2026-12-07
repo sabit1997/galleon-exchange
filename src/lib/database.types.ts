@@ -469,6 +469,23 @@ export type Database = {
         event_key: string;
         occurred_at: string;
       }>;
+      house_hall_of_fame: ReadOnlyTable<{
+        guild_id: string;
+        season_id: number;
+        start_date: string;
+        end_date: string;
+        champion_house: string | null;
+        totals: Json;
+        total_points: number;
+        total_users: number;
+        updated_at: string;
+      }>;
+      house_board_private: ReadOnlyTable<{
+        guild_id: string;
+        officers: Json;
+        season_mvps: Json;
+        updated_at: string;
+      }>;
     };
     Views: {
       [_ in never]: never;
