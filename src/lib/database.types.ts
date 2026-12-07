@@ -434,6 +434,41 @@ export type Database = {
         pct: number | null;
         created_at: string;
       }>;
+      // 기숙사 대항전 보드 (hogwarts-board). 이 사이트는 쓰지 않는다.
+      house_totals: ReadOnlyTable<{
+        guild_id: string;
+        house: string;
+        label: string;
+        emoji: string | null;
+        total: number;
+        updated_at: string;
+      }>;
+      house_season: ReadOnlyTable<{
+        guild_id: string;
+        season_id: number;
+        start_date: string;
+        end_date: string;
+        updated_at: string;
+      }>;
+      house_snapshots: ReadOnlyTable<{
+        id: number;
+        guild_id: string;
+        season_id: number;
+        totals: Json;
+        taken_at: string;
+      }>;
+      house_events: ReadOnlyTable<{
+        id: number;
+        guild_id: string;
+        discord_id: string;
+        display_name: string;
+        house: string;
+        delta: number;
+        kind: string;
+        label: string;
+        event_key: string;
+        occurred_at: string;
+      }>;
     };
     Views: {
       [_ in never]: never;
@@ -446,6 +481,10 @@ export type Database = {
       is_guild_member: {
         Args: { p_guild: string };
         Returns: boolean;
+      };
+      house_weekly_top: {
+        Args: { p_guild: string; p_limit?: number };
+        Returns: { discord_id: string; display_name: string; house: string; points: number }[];
       };
       kst_day_start: {
         Args: Record<PropertyKey, never>;
